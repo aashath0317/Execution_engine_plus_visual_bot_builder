@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   X, Download, Play, Copy, Pencil, Trash2, Globe, Lock, Rocket,
@@ -16,45 +16,6 @@ const STRATEGY_STYLES = {
   visual: { color: '#00FF9D', label: 'Visual', icon: Zap },
   signal: { color: '#F59E0B', label: 'Signal', icon: Activity },
 };
-
-// ─── Mock Equity Curve ───
-const generateEquityCurve = (seed = 0) => {
-  const data = [];
-  let value = 10000;
-  for (let i = 0; i < 60; i++) {
-    value += (Math.sin(i * 0.3 + seed) * 200) + (Math.random() - 0.42) * 300 + 50;
-    const date = new Date(2026, 0, 1 + i * 3);
-    data.push({
-      date: date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
-      value: Math.max(value, 5000),
-    });
-  }
-  return data;
-};
-
-// ─── Mock Reviews ───
-const MOCK_REVIEWS = [
-  {
-    id: 'rev_1', userName: 'CryptoWhale', rating: 5,
-    text: 'Incredibly consistent returns over the last 3 months. The grid placement logic adapts well to ranging markets. Highly recommended for conservative traders.',
-    createdAt: '2026-07-10T14:30:00Z',
-  },
-  {
-    id: 'rev_2', userName: 'AlgoTrader_Pro', rating: 4,
-    text: 'Good strategy overall. Works best on BTC/USDT with 1h timeframe. Needs some tuning for volatile altcoins but the base logic is solid.',
-    createdAt: '2026-07-05T09:15:00Z',
-  },
-  {
-    id: 'rev_3', userName: 'GridMaster99', rating: 5,
-    text: 'One of the best visual strategies I\'ve cloned. The RSI confirmation filter really helps avoid entries during extreme conditions.',
-    createdAt: '2026-06-28T18:45:00Z',
-  },
-  {
-    id: 'rev_4', userName: 'DeFiDegen', rating: 3,
-    text: 'Decent but nothing extraordinary. Made about 8% in two weeks which is fine. Would like to see more risk management nodes.',
-    createdAt: '2026-06-20T11:00:00Z',
-  },
-];
 
 const BotDetailModal = ({
   isOpen,
@@ -83,9 +44,8 @@ const BotDetailModal = ({
   const style = STRATEGY_STYLES[matchedType] || STRATEGY_STYLES.visual;
   const TypeIcon = style.icon;
 
-  const equityData = useMemo(() => generateEquityCurve(
-    typeof bot.id === 'string' ? bot.id.charCodeAt(3) || 0 : bot.id || 0
-  ), [bot.id]);
+  // Performance comes from a saved backtest; bots without one show empty values
+  const equityData = bot.equity || [];
 
   const isPositive = equityData.length > 1 && equityData[equityData.length - 1].value > equityData[0].value;
 
@@ -96,17 +56,11 @@ const BotDetailModal = ({
     } catch { return '—'; }
   };
 
-  // Mock stats
-  const stats = bot.stats || {
-    totalReturn: isPositive ? +(((equityData[equityData.length - 1].value - 10000) / 100).toFixed(1)) : -3.2,
-    winRate: 72 + Math.floor(Math.random() * 15),
-    maxDrawdown: -(2 + Math.random() * 6).toFixed(1),
-    sharpeRatio: (1.2 + Math.random() * 1.5).toFixed(1),
-    totalTrades: 120 + Math.floor(Math.random() * 300),
-    profitFactor: (1.5 + Math.random() * 2.5).toFixed(1),
-  };
+  const stats = bot.stats || null;
+  const stat = (fmt) => (stats ? fmt(stats) : '—');
 
-  const displayedReviews = showAllReviews ? MOCK_REVIEWS : MOCK_REVIEWS.slice(0, 2);
+  const reviews = bot.reviews || [];
+  const displayedReviews = showAllReviews ? reviews : reviews.slice(0, 2);
 
   return (
     <AnimatePresence>
@@ -196,37 +150,37 @@ const BotDetailModal = ({
                     <StatCard
                       icon={ArrowUpRight}
                       label="Total Return"
-                      value={`${stats.totalReturn >= 0 ? '+' : ''}${stats.totalReturn}%`}
-                      color={stats.totalReturn >= 0 ? '#00FF9D' : '#EF4444'}
+                      value={stat(s => `${s.totalReturn >= 0 ? '+' : ''}${s.totalReturn}%`)}
+                      color={!stats || stats.totalReturn >= 0 ? '#00FF9D' : '#EF4444'}
                     />
                     <StatCard
                       icon={Target}
                       label="Win Rate"
-                      value={`${stats.winRate}%`}
+                      value={stat(s => `${s.winRate}%`)}
                       color="#00FF9D"
                     />
                     <StatCard
                       icon={TrendingDown}
                       label="Max Drawdown"
-                      value={`${stats.maxDrawdown}%`}
+                      value={stat(s => `${s.maxDrawdown}%`)}
                       color="#EF4444"
                     />
                     <StatCard
                       icon={BarChart3}
                       label="Sharpe Ratio"
-                      value={stats.sharpeRatio}
+                      value={stat(s => s.sharpeRatio)}
                       color="#A26DFF"
                     />
                     <StatCard
                       icon={Activity}
                       label="Total Trades"
-                      value={stats.totalTrades}
+                      value={stat(s => s.totalTrades)}
                       color="#3B82F6"
                     />
                     <StatCard
                       icon={Award}
                       label="Profit Factor"
-                      value={`${stats.profitFactor}x`}
+                      value={stat(s => `${s.profitFactor}x`)}
                       color="#F59E0B"
                     />
                   </div>
@@ -235,11 +189,18 @@ const BotDetailModal = ({
                   <div className="bg-white/[0.02] border border-white/[0.06] rounded-xl p-5">
                     <div className="flex items-center justify-between mb-4">
                       <h3 className="text-white text-sm font-semibold">Equity Curve</h3>
+                      {equityData.length > 1 && (
                       <span className={`text-xs font-bold ${isPositive ? 'text-[#00FF9D]' : 'text-red-400'}`}>
                         {isPositive ? <ArrowUpRight size={14} className="inline" /> : <ArrowDownRight size={14} className="inline" />}
-                        {' '}{isPositive ? '+' : ''}{((equityData[equityData.length - 1].value - 10000) / 100).toFixed(1)}%
+                        {' '}{isPositive ? '+' : ''}{((equityData[equityData.length - 1].value / equityData[0].value - 1) * 100).toFixed(1)}%
                       </span>
+                      )}
                     </div>
+                    {equityData.length < 2 ? (
+                      <div className="h-48 flex items-center justify-center text-gray-500 text-xs text-center px-4">
+                        No performance data yet. Run a backtest on this strategy to see its equity curve.
+                      </div>
+                    ) : (
                     <div className="h-48">
                       <ResponsiveContainer width="100%" height="100%">
                         <AreaChart data={equityData}>
@@ -278,6 +239,7 @@ const BotDetailModal = ({
                         </AreaChart>
                       </ResponsiveContainer>
                     </div>
+                    )}
                   </div>
 
                   {/* ─── Strategy Details ─── */}
@@ -319,10 +281,13 @@ const BotDetailModal = ({
                             <MessageSquare size={14} className="text-gray-400" />
                             Reviews
                           </h3>
-                          <RatingStars rating={bot.rating || 4.5} size={14} showValue count={MOCK_REVIEWS.length} />
+                          {reviews.length > 0 && <RatingStars rating={bot.rating || 0} size={14} showValue count={reviews.length} />}
                         </div>
 
                         <div className="space-y-3 max-h-60 overflow-y-auto custom-scrollbar">
+                          {reviews.length === 0 && (
+                            <p className="text-gray-500 text-[11px] py-2">No reviews yet.</p>
+                          )}
                           {displayedReviews.map((review) => (
                             <div key={review.id} className="p-3 bg-white/[0.02] rounded-lg border border-white/[0.04]">
                               <div className="flex items-center justify-between mb-1.5">
@@ -340,12 +305,12 @@ const BotDetailModal = ({
                           ))}
                         </div>
 
-                        {MOCK_REVIEWS.length > 2 && (
+                        {reviews.length > 2 && (
                           <button
                             onClick={() => setShowAllReviews(!showAllReviews)}
                             className="w-full mt-2 text-center text-[11px] text-[#00FF9D] hover:text-[#00FF9D]/80 font-medium flex items-center justify-center gap-1 transition-colors"
                           >
-                            {showAllReviews ? 'Show Less' : `Show All ${MOCK_REVIEWS.length} Reviews`}
+                            {showAllReviews ? 'Show Less' : `Show All ${reviews.length} Reviews`}
                             <ChevronDown size={12} className={`transition-transform ${showAllReviews ? 'rotate-180' : ''}`} />
                           </button>
                         )}
@@ -418,7 +383,7 @@ const BotDetailModal = ({
                   {variant === 'marketplace' && onDeploy && (
                     <button
                       onClick={() => onDeploy(bot)}
-                      className="flex items-center gap-2 px-5 py-2 rounded-lg bg-[#00FF9D]/10 border border-[#00FF9D]/25 text-[#00FF9D] text-[11px] font-bold hover:bg-[#00FF9D]/20 transition-all shadow-[0_0_20px_rgba(0,255,157,0.1)]"
+                      className="flex items-center gap-2 px-5 py-2 rounded-lg bg-[#00FF9D]/10 border border-[#00FF9D]/25 text-[#00FF9D] text-[11px] font-bold hover:bg-[#00FF9D]/20 transition-all"
                     >
                       <Rocket size={14} />
                       Deploy Bot
@@ -429,7 +394,7 @@ const BotDetailModal = ({
                   {variant === 'creation' && onEdit && (
                     <button
                       onClick={() => onEdit(bot)}
-                      className="flex items-center gap-2 px-5 py-2 rounded-lg bg-[#00FF9D]/10 border border-[#00FF9D]/25 text-[#00FF9D] text-[11px] font-bold hover:bg-[#00FF9D]/20 transition-all shadow-[0_0_20px_rgba(0,255,157,0.1)]"
+                      className="flex items-center gap-2 px-5 py-2 rounded-lg bg-[#00FF9D]/10 border border-[#00FF9D]/25 text-[#00FF9D] text-[11px] font-bold hover:bg-[#00FF9D]/20 transition-all"
                     >
                       <Pencil size={14} />
                       Edit in Builder

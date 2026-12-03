@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   Activity, Grid, TrendingUp, Zap, Eye, Download, Play, Copy, Rocket,
@@ -24,17 +24,6 @@ const STATUS_STYLES = {
   draft: { color: '#6B7280', bg: 'rgba(107,114,128,0.2)', label: 'Draft' },
 };
 
-// ─── Generate Mock Sparkline ───
-const generateSparkline = (seed = 0) => {
-  const data = [];
-  let value = 100 + (seed * 7) % 50;
-  for (let i = 0; i < 20; i++) {
-    value += (Math.sin(i * 0.5 + seed) * 5) + (Math.random() - 0.45) * 8;
-    data.push({ v: Math.max(value, 20) });
-  }
-  return data;
-};
-
 const BotCard = ({
   bot,
   variant = 'creation', // 'creation' | 'deployed' | 'marketplace'
@@ -58,8 +47,6 @@ const BotCard = ({
   const style = STRATEGY_STYLES[matchedType] || STRATEGY_STYLES.visual;
   const StatusIcon = style.icon;
 
-  const sparkline = useMemo(() => generateSparkline(bot.id ? (typeof bot.id === 'string' ? bot.id.charCodeAt(3) || 0 : bot.id) : index), [bot.id, index]);
-  const isPositive = sparkline.length > 1 && sparkline[sparkline.length - 1].v > sparkline[0].v;
 
   const status = bot.status ? (STATUS_STYLES[String(bot.status).toLowerCase()] || STATUS_STYLES.draft) : null;
 

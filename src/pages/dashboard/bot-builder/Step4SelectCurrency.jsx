@@ -14,7 +14,7 @@ export const Step4SelectCurrency = ({ wizardData, setWizardData, onNext }) => {
                     <span className="w-1.5 h-1.5 rounded-full bg-[#00FF9D] animate-pulse" />
                     Step 4 of 5
                 </div>
-                <h1 className="text-4xl lg:text-5xl text-white mb-5 tracking-tight">Quote <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00FF9D] to-[#00A3FF]">Currency</span></h1>
+                <h1 className="text-4xl lg:text-5xl text-white mb-5 tracking-tight">Quote <span className="text-[#00FF9D]">Currency</span></h1>
                 <p className="text-gray-400 text-base mb-10 leading-relaxed max-w-md">Select the currency your bot uses as the base for executing and settling trades on your exchange.</p>
 
                 <div className="bg-[#0A1014]/60 backdrop-blur-xl border border-white/10 rounded-3xl overflow-visible relative z-20 transition-all hover:border-white/20">

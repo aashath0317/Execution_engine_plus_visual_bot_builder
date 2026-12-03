@@ -56,11 +56,9 @@ const CookieConsent = () => {
             {/* --- Banner --- */}
             {!showModal && (
                 <div className="fixed bottom-0 left-0 w-full z-50 p-4 md:p-6 animate-in slide-in-from-bottom duration-700">
-                    <div className="max-w-7xl mx-auto bg-[#0A1014]/95 backdrop-blur-md border border-[#00FF9D]/20 rounded-2xl p-6 md:p-8 shadow-[0_0_40px_rgba(0,255,157,0.1)] overflow-hidden relative">
+                    <div className="max-w-7xl mx-auto bg-[#0A1014]/95 backdrop-blur-md border border-[#00FF9D]/20 rounded-2xl p-6 md:p-8 overflow-hidden relative">
 
                         {/* Background Glows */}
-                        <div className="absolute top-0 right-0 w-64 h-64 bg-[#00FF9D]/5 blur-[80px] rounded-full pointer-events-none" />
-                        <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#00A3FF]/5 blur-[80px] rounded-full pointer-events-none" />
 
                         <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                             <div className="max-w-3xl">
@@ -87,7 +85,7 @@ const CookieConsent = () => {
                                 </button>
                                 <button
                                     onClick={handleAcceptAll}
-                                    className="px-8 py-3 rounded-lg bg-[#00FF9D] text-black font-bold hover:bg-[#00FF9D]/90 shadow-[0_0_20px_rgba(0,255,157,0.3)] hover:shadow-[0_0_30px_rgba(0,255,157,0.5)] transition-all transform hover:-translate-y-0.5 text-sm md:text-base flex-1 md:flex-none whitespace-nowrap"
+                                    className="px-8 py-3 rounded-lg bg-[#00FF9D] text-black font-bold hover:bg-[#00FF9D]/90 transition-all transform hover:-translate-y-0.5 text-sm md:text-base flex-1 md:flex-none whitespace-nowrap"
                                 >
                                     Accept All
                                 </button>
@@ -197,7 +195,7 @@ const CookieConsent = () => {
                                 </button>
                                 <button
                                     onClick={handleAcceptAll}
-                                    className="flex-1 md:flex-none px-8 py-3 rounded-lg bg-[#00FF9D] text-black font-bold hover:bg-[#00FF9D]/90 shadow-[0_0_20px_rgba(0,255,157,0.3)] transition-all whitespace-nowrap"
+                                    className="flex-1 md:flex-none px-8 py-3 rounded-lg bg-[#00FF9D] text-black font-bold hover:bg-[#00FF9D]/90 transition-all whitespace-nowrap"
                                 >
                                     Accept All
                                 </button>

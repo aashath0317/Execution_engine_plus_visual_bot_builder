@@ -14,7 +14,7 @@ const Subscription = () => {
                 <div className="text-center mb-12">
                     <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">Choose Your Path To Automated Trading</h2>
                     <p className="text-gray-400 text-sm md:text-base">
-                        Select the perfect bot based on your goals: effortless long-term growth or full control over complex strategies.
+                        Pick a plan based on how you trade: a hands-off portfolio bot, or full control over your own grid and DCA strategies.
                     </p>
 
                     {/* Billing Toggle */}
@@ -58,7 +58,7 @@ const Subscription = () => {
                         <div className="space-y-4 mb-8 flex-1">
                             {[
                                 "1X Signature Bot Slot",
-                                "AI Native Includes",
+                                "Paper Trading Mode",
                                 "Unlimited Coins",
                                 "24/7 Rebalancing"
                             ].map((feature, i) => (
@@ -71,13 +71,13 @@ const Subscription = () => {
                             ))}
                         </div>
 
-                        <button className="w-full bg-[#00FF9D] hover:bg-[#00cc7d] text-black font-bold py-4 rounded-full transition-all shadow-[0_0_20px_rgba(0,255,157,0.3)]">
+                        <button className="w-full bg-[#00FF9D] hover:bg-[#00cc7d] text-black font-bold py-4 rounded-full transition-all">
                             7 Days Free Trail
                         </button>
                     </div>
 
                     {/* Card 2: Pro Custom Strategy Bot */}
-                    <div className="bg-[#00FF9D] rounded-3xl p-8 relative flex flex-col shadow-[0_0_30px_rgba(0,255,157,0.15)] text-black border border-[#00FF9D]">
+                    <div className="bg-[#00FF9D] rounded-3xl p-8 relative flex flex-col text-black border border-[#00FF9D]">
                         <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#E2F708] text-black px-4 py-1 rounded-full text-xs font-bold uppercase shadow-lg">
                             Up to 40% off
                         </div>

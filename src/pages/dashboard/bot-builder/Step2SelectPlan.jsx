@@ -1,5 +1,5 @@
 import React from 'react';
-import { Layers, BarChart2, Zap, Activity, Box, Cpu, MessageSquare, Briefcase, ShieldCheck, Sparkles, Repeat, Check, ChevronRight } from 'lucide-react';
+import { Layers, BarChart2, Zap, Activity, Box, Cpu, MessageSquare, Briefcase, ShieldCheck, Repeat, Check, ChevronRight } from 'lucide-react';
 
 export const Step2SelectPlan = ({ wizardData, setWizardData, onNext }) => {
     const isAnnual = wizardData.billingCycle === 'annual';
@@ -29,7 +29,7 @@ export const Step2SelectPlan = ({ wizardData, setWizardData, onNext }) => {
             badge: "Popular",
             features: [
                 { icon: <Box size={13} />, text: "3 Fyd_Signature Bot Slots" },
-                { icon: <Cpu size={13} />, text: "AI Assistant" },
+                { icon: <Cpu size={13} />, text: "Paper trading mode" },
                 { icon: <MessageSquare size={13} />, text: "Crypto sentiment insights" },
                 { icon: <BarChart2 size={13} />, text: "Unlimited manual trading" },
                 { icon: <Briefcase size={13} />, text: "Futures Bots" },
@@ -48,13 +48,13 @@ export const Step2SelectPlan = ({ wizardData, setWizardData, onNext }) => {
             badge: "Pro",
             features: [
                 { icon: <Box size={13} />, text: "Unlimited Bot Slots" },
-                { icon: <Cpu size={13} />, text: "Advanced AI insights" },
+                { icon: <Cpu size={13} />, text: "Visual bot builder" },
                 { icon: <Repeat size={13} />, text: "Unlimited DCA Bots" },
                 { icon: <Briefcase size={13} />, text: "Futures Bots" },
                 { icon: <Layers size={13} />, text: "Unlimited Grid Bots" },
                 { icon: <BarChart2 size={13} />, text: "365-day backtest" },
                 { icon: <ShieldCheck size={13} />, text: "Priority Support" },
-                { icon: <Sparkles size={13} />, text: "Estimated Returns" }
+                { icon: <Activity size={13} />, text: "Estimated Returns" }
             ],
             highlight: false
         }

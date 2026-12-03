@@ -172,7 +172,6 @@ const ActiveBots = ({ limit, minimal }) => {
     if (bots.length === 0) return (
         <div className="flex flex-col items-center justify-center py-12 w-full animate-in fade-in duration-700">
             <div className="relative mb-4 group">
-                <div className="absolute inset-0 bg-[#00FF9D]/20 blur-2xl rounded-full group-hover:bg-[#00FF9D]/30 transition-all duration-500"></div>
                 <img
                     src="/images/no-bots.png"
                     alt="No bots"

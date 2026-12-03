@@ -155,7 +155,7 @@ const PublishBotModal = ({ isOpen, onClose, bot, onPublish }) => {
                     <button
                       onClick={() => setVisibility('public')}
                       className={`flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs font-bold transition-all border ${visibility === 'public'
-                        ? 'bg-[#00FF9D]/10 border-[#00FF9D]/30 text-[#00FF9D] shadow-[0_0_20px_rgba(0,255,157,0.08)]'
+                        ? 'bg-[#00FF9D]/10 border-[#00FF9D]/30 text-[#00FF9D]'
                         : 'bg-white/[0.02] border-white/[0.06] text-gray-400 hover:bg-white/[0.04]'
                         }`}
                     >
@@ -165,7 +165,7 @@ const PublishBotModal = ({ isOpen, onClose, bot, onPublish }) => {
                     <button
                       onClick={() => setVisibility('private')}
                       className={`flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs font-bold transition-all border ${visibility === 'private'
-                        ? 'bg-white/[0.08] border-white/[0.15] text-white shadow-[0_0_15px_rgba(255,255,255,0.03)]'
+                        ? 'bg-white/[0.08] border-white/[0.15] text-white'
                         : 'bg-white/[0.02] border-white/[0.06] text-gray-400 hover:bg-white/[0.04]'
                         }`}
                     >
@@ -237,7 +237,7 @@ const PublishBotModal = ({ isOpen, onClose, bot, onPublish }) => {
                 <button
                   onClick={handlePublish}
                   disabled={isPublishing}
-                  className="flex items-center gap-2 px-6 py-2.5 rounded-lg bg-[#00FF9D]/10 border border-[#00FF9D]/25 text-[#00FF9D] text-xs font-bold hover:bg-[#00FF9D]/20 transition-all shadow-[0_0_25px_rgba(0,255,157,0.1)] disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex items-center gap-2 px-6 py-2.5 rounded-lg bg-[#00FF9D]/10 border border-[#00FF9D]/25 text-[#00FF9D] text-xs font-bold hover:bg-[#00FF9D]/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isPublishing ? (
                     <>

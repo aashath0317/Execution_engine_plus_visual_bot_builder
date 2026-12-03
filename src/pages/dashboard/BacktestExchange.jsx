@@ -4,7 +4,7 @@ import { createChart, CandlestickSeries } from 'lightweight-charts';
 import { ArrowUp, ArrowDown, Activity, Settings, RefreshCw, AlertCircle, Wifi, WifiOff } from 'lucide-react';
 import DatePicker from 'react-datepicker';
 import "react-datepicker/dist/react-datepicker.css";
-import API_BASE_URL from '../../config'; // [NEW]
+import API_BASE_URL from '../../config';
 import { useToast } from '../../context/ToastContext';
 import { useTrading } from '../../context/TradingContext';
 import DashboardLayout from '../../components/DashboardLayout';
@@ -21,19 +21,19 @@ const BacktestExchange = () => {
     const { addToast } = useToast();
 
     // State
-    const [price, setPrice] = useState(100.00); // [FIX] Default to 100
+    const [price, setPrice] = useState(100.00); // Default to 100
     const [previousPrice, setPreviousPrice] = useState(100.00);
     const [inputPrice, setInputPrice] = useState("100");
     const [isConnected, setIsConnected] = useState(false);
     const [orders, setOrders] = useState([]);
-    const [trades, setTrades] = useState([]); // [NEW] Trades/Fills State
+    const [trades, setTrades] = useState([]); // Trades/Fills State
     const [balances, setBalances] = useState({});
     const [logs, setLogs] = useState([]);
     const [isAutoMoving, setIsAutoMoving] = useState(false);
-    const [isPaused, setIsPaused] = useState(false); // [NEW] pause state
+    const [isPaused, setIsPaused] = useState(false); // pause state
     const [loading, setLoading] = useState(true);
 
-    // [NEW] Adjustment States
+    // Adjustment States
     const [adjustAmount, setAdjustAmount] = useState("100");
     const [adjustPercent, setAdjustPercent] = useState("1");
 
@@ -44,7 +44,7 @@ const BacktestExchange = () => {
     const [btEndTime, setBtEndTime] = useState(null);
     const [btPlaySpeed, setBtPlaySpeed] = useState(1000);
 
-    // [NEW] Bot Selection State
+    // Bot Selection State
     const [selectedBot, setSelectedBot] = useState('grid'); // 'grid' | 'dca'
     const [botSetupMode, setBotSetupMode] = useState('default'); // 'default' | 'manual'
     const [gridConfig, setGridConfig] = useState({
@@ -109,7 +109,7 @@ const BacktestExchange = () => {
         // Add Data
         newSeries.setData(initialData);
 
-        // [FIX] Auto-center/fit content on load
+        // Auto-center/fit content on load
         chart.timeScale().fitContent();
 
         chartRef.current = chart;
@@ -129,7 +129,7 @@ const BacktestExchange = () => {
     }, [loading]); // Re-run when loading state changes
 
     // ------------------------------------------
-    // [NEW] Render Orders on Chart (Real-time)
+    // Render Orders on Chart (Real-time)
     // ------------------------------------------
     const priceLinesRef = useRef([]);
 
@@ -180,7 +180,7 @@ const BacktestExchange = () => {
         };
     };
 
-    // [NEW] Connected Bot Info
+    // Connected Bot Info
     const [connectedBot, setConnectedBot] = useState(null);
     const [selectedPair, setSelectedPair] = useState('BTCUSDT'); // Default
     const { exchangeFilter, setExchangeFilter, connectedExchanges } = useTrading();
@@ -225,10 +225,10 @@ const BacktestExchange = () => {
                     } else if (data.type === 'orders') {
                         setOrders(data.orders);
                     } else if (data.type === 'trades') {
-                        // [NEW] Handle Trades Update
+                        // Handle Trades Update
                         setTrades(data.trades);
                     } else if (data.type === 'balance') {
-                        // [NEW] Handle Balance Update
+                        // Handle Balance Update
                         setBalances(data.balance);
                     } else if (data.type === 'status') {
                         if (data.status.isAutoMoving !== undefined) {
@@ -325,7 +325,7 @@ const BacktestExchange = () => {
         initData();
     }, []);
 
-    // [NEW] Unified Price Update Logic
+    // Unified Price Update Logic
     const submitPriceUpdate = async (targetPrice) => {
         try {
             const { control: controlUrl } = getUrls();
@@ -424,7 +424,7 @@ const BacktestExchange = () => {
 
 
 
-                        {/* [NEW] Connected Session Header */}
+                        {/* Connected Session Header */}
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             {/* Bot Info */}
                             <div className="bg-[#131517] border border-white/5 rounded-3xl p-6 relative overflow-hidden group hover:border-white/10 transition-all">
@@ -477,7 +477,6 @@ const BacktestExchange = () => {
 
                         {/* Price Ticker */}
                         <div className="bg-[#131517] border border-white/5 rounded-3xl p-6 flex items-center justify-between relative overflow-hidden group">
-                            <div className="absolute top-0 right-0 w-32 h-32 bg-[#00FF9D]/5 rounded-full blur-[60px] pointer-events-none opacity-50 group-hover:opacity-70 transition-opacity" />
                             <div className="z-10">
                                 <p className="text-gray-400 text-xs font-bold uppercase tracking-wider mb-2">{baseAsset}/{quoteAsset}</p>
                                 <div className="flex items-center gap-3">
@@ -551,7 +550,7 @@ const BacktestExchange = () => {
                             )}
                         </div>
 
-                        {/* [NEW] Recent Trades / Fills */}
+                        {/* Recent Trades / Fills */}
                         <div className="bg-[#131517] border border-white/5 rounded-3xl p-6">
                             <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
                                 <RefreshCw size={18} className="text-purple-400" />

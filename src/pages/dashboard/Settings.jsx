@@ -26,13 +26,13 @@ const PLAN_DATA = {
         color: '#00FF9D',
         features: [
             "3 Fyd_Signature Bot Slots",
-            "AI Assistant Enabled",
+            "Paper Trading Mode",
             "Crypto Sentiment Insights",
             "Unlimited Manual Trading",
             "Unlimited Smart Orders",
             "Future Bots Access",
             "Trailing Up & Down (Grid)",
-            "TP for Grid & AI Bots",
+            "Take Profit & Stop Loss",
             "180 Days Backtest History",
             "Priority Customer Support"
         ]
@@ -44,7 +44,7 @@ const PLAN_DATA = {
         color: '#FFD700',
         features: [
             "Unlimited Bot Slots",
-            "AI Assistant Pro",
+            "Visual Bot Builder",
             "Advanced Sentiment Analysis",
             "Unlimited Manual Trading",
             "Unlimited Smart Orders",
@@ -897,7 +897,6 @@ const Settings = () => {
             {/* Admin Controls (Only visible to admins) */}
             {isAdmin && (
                 <div className="mt-6 bg-[#131B1F] border border-[#00FF9D]/30 rounded-2xl p-6 relative overflow-hidden">
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-[#00FF9D]/10 blur-3xl rounded-full translate-x-1/2 -translate-y-1/2"></div>
                     <div className="flex items-center gap-3 mb-6">
                         <Shield size={20} className="text-[#00FF9D]" />
                         <h3 className="font-bold text-[#00FF9D]">Admin Controls (Global Notifications)</h3>

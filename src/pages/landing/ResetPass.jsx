@@ -44,9 +44,6 @@ const ResetPass = () => {
 
             {/* --- Global Ambient Background Effects --- */}
             <div className="fixed inset-0 pointer-events-none z-0">
-                <div className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vh] bg-[#00FF9D]/10 rounded-full blur-[150px]" />
-                <div className="absolute top-[10%] right-[-10%] w-[40vw] h-[60vh] bg-[#00A3FF]/5 rounded-full blur-[150px]" />
-                <div className="absolute bottom-[-20%] left-[20%] w-[60vw] h-[40vh] bg-[#00FF9D]/5 rounded-full blur-[180px]" />
             </div>
 
             <div className="container mx-auto px-6 py-8 relative z-10">
@@ -139,7 +136,6 @@ const ResetPass = () => {
                     <div className="hidden lg:block relative h-[600px] w-full bg-[#0B2323] rounded-3xl overflow-hidden border border-white/5">
                         <div className="absolute inset-0 flex items-center justify-center">
                             <div className="relative w-[80%] h-[80%]">
-                                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-white/5 rounded-full blur-3xl"></div>
 
                                 {/* Reuse the illustration from previous pages */}
                                 <img

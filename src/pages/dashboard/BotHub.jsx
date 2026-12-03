@@ -12,12 +12,12 @@ import PublishBotModal from '../../components/dashboard/PublishBotModal';
 import API_BASE_URL from '../../config';
 import { getToken } from '../../utils/token';
 
-// ─── Mock Marketplace Data ───
+// Sample listings shown until marketplace publishing is connected to the backend
 const MOCK_MARKETPLACE_BOTS = [
   {
     id: 'pub_1', name: 'Quantum Grid Alpha', author: 'TradeMaster',
     rating: 4.8, usageCount: 1247, type: 'grid', strategyType: 'grid',
-    description: 'The Quantum Grid Alpha is an advanced, institutional-grade grid trading strategy that leverages AI-driven algorithms to dynamically adjust grid levels based on real-time market volatility. \n\nIt is highly optimized for sideways markets and range-bound assets, generating consistent micro-profits by continuously buying low and selling high within established, AI-calculated channels. The bot automatically widens grid spacing during high-volatility events to avoid getting trapped, and tightens them during consolidation to maximize execution frequency.\n\nRecommended configuration: BTC/USDT or ETH/USDT on a 1H timeframe with a minimum capital allocation of $500 for optimal grid distribution.',
+    description: 'Spot grid bot for sideways markets. It places buy orders below the current price and sell orders above it, and takes a small profit each time price moves between two grid lines.\n\nSuggested setup: BTC/USDT or ETH/USDT, 1h timeframe, 20–30 grids, at least $500.',
     visibility: 'public', createdAt: '2026-06-15T10:00:00Z',
     tags: ['grid', 'btc', 'advanced'],
     image: '/bot_profiles/bot_quantum.png',
@@ -26,7 +26,7 @@ const MOCK_MARKETPLACE_BOTS = [
   {
     id: 'pub_2', name: 'ETH DCA Scalper', author: 'CryptoWhale',
     rating: 4.5, usageCount: 890, type: 'dca', strategyType: 'dca',
-    description: 'Designed specifically for highly volatile assets like Ethereum and trending altcoins, this Dollar Cost Averaging (DCA) bot aggressively buys into dips using a Martingale-style volume multiplier. \n\nIt automatically scales out of positions during brief market bounces, ensuring extremely quick profit taking. Risk management rules are strictly enforced at the core level to prevent severe drawdowns during black swan events, including a hard stop-loss trigger if the asset drops beyond 15% in a single 4H candle.\n\nHistorically, this bot thrives in bull market corrections, turning temporary red days into highly profitable accumulation zones.',
+    description: 'DCA bot for ETH. It buys a fixed amount on each dip and sells the whole position once price recovers by the take-profit target.\n\nIncludes a stop-loss at 15% below the average entry price.',
     visibility: 'public', createdAt: '2026-06-20T11:00:00Z',
     tags: ['dca', 'eth', 'scalp'],
     image: '/bot_profiles/bot_eth.png',
@@ -35,7 +35,7 @@ const MOCK_MARKETPLACE_BOTS = [
   {
     id: 'pub_3', name: 'RSI Visual Flow', author: 'VisualBuilderX',
     rating: 4.9, usageCount: 2305, type: 'visual', strategyType: 'visual',
-    description: 'A beautifully simple yet highly effective strategy built entirely inside the Fydblock Visual Bot Builder. \n\nIt triggers market buy orders when the 14-period RSI crosses below 30 (indicating an oversold condition) and executes market sell orders when the RSI crosses above 70 (indicating an overbought condition). \n\nBecause it was built visually, you can easily open this strategy in the Visual Builder yourself and modify the node connections—for example, adding an SMA (Simple Moving Average) filter node to only take RSI signals that align with the broader market trend. It serves as an excellent starting template for beginners.',
+    description: 'Built in the Visual Bot Builder. Buys when the 14-period RSI drops below 30 and sells when it rises above 70.\n\nOpen it in the Visual Builder to change the levels or add a moving-average filter. A good first template.',
     visibility: 'public', createdAt: '2026-05-10T14:30:00Z',
     tags: ['visual', 'rsi', 'beginner'],
     image: '/bot_profiles/bot_rsi.png',
@@ -44,7 +44,7 @@ const MOCK_MARKETPLACE_BOTS = [
   {
     id: 'pub_4', name: 'MACD Signal Tracer', author: 'AlgoPro',
     rating: 4.2, usageCount: 450, type: 'signal', strategyType: 'signal',
-    description: 'Connect your proprietary TradingView PineScript indicators directly to Fydblock. The MACD Signal Tracer listens for incoming JSON webhook payloads and executes trades instantly based on MACD line crossovers.\n\nIt features built-in latency reduction, processing webhook signals in under 50ms, and dynamically calculates position sizing based on your total account equity and predefined risk percentage (default 2% per trade).\n\nIdeal for algorithmic traders who prefer doing their analysis on TradingView but need a highly reliable execution engine on the exchange side.',
+    description: 'Trades on TradingView alerts. Send a webhook when the MACD line crosses the signal line and the bot opens or closes the position.\n\nPosition size defaults to 2% of the account per trade.',
     visibility: 'public', createdAt: '2026-07-01T09:15:00Z',
     tags: ['signal', 'macd'],
     image: '/bot_profiles/bot_macd.png',
@@ -239,7 +239,7 @@ const BotHub = () => {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs md:text-sm font-semibold transition-all whitespace-nowrap flex-1 justify-center xl:flex-none ${
                   activeTab === tab.id
-                    ? 'bg-[#00FF9D]/10 text-[#00FF9D] shadow-[0_0_15px_rgba(0,255,157,0.1)]'
+                    ? 'bg-[#00FF9D]/10 text-[#00FF9D]'
                     : 'text-gray-400 hover:text-white hover:bg-white/5'
                 }`}
               >
@@ -319,7 +319,7 @@ const BotHub = () => {
               ) : activeTab === 'creations' ? (
                 <button
                   onClick={() => navigate('/visual-builder')}
-                  className="flex items-center gap-2 px-6 py-3 rounded-xl bg-[#00FF9D]/10 border border-[#00FF9D]/25 text-[#00FF9D] text-sm font-bold hover:bg-[#00FF9D]/20 transition-all shadow-[0_0_20px_rgba(0,255,157,0.1)]"
+                  className="flex items-center gap-2 px-6 py-3 rounded-xl bg-[#00FF9D]/10 border border-[#00FF9D]/25 text-[#00FF9D] text-sm font-bold hover:bg-[#00FF9D]/20 transition-all"
                 >
                   <Plus size={16} />
                   Build New Strategy
@@ -327,6 +327,12 @@ const BotHub = () => {
               ) : null}
             </div>
           ) : (
+            <>
+            {activeTab === 'marketplace' && (
+              <p className="mb-4 text-xs text-gray-500">
+                These are sample listings. Ratings, user counts and reviews are placeholders until marketplace publishing is connected to the backend.
+              </p>
+            )}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6">
               <AnimatePresence>
                 {displayedBots.map((bot, i) => (
@@ -346,6 +352,7 @@ const BotHub = () => {
                 ))}
               </AnimatePresence>
             </div>
+            </>
           )}
         </div>
       </div>

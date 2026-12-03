@@ -5,7 +5,6 @@ const TrustPilotSection = () => {
     return (
         <section className="py-24 bg-[#050B0D] relative overflow-hidden">
             {/* Background Gradients */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[300px] h-[300px] bg-[#00FF9D]/5 blur-[100px] rounded-full -z-10"></div>
 
             <div className="container mx-auto px-6">
                 <div className="flex flex-col items-center justify-center gap-6">

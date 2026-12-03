@@ -72,7 +72,7 @@ export const Step1GeneralInfo = ({ wizardData, setWizardData, phoneError, setPho
                     <span className="w-1.5 h-1.5 rounded-full bg-[#00FF9D] animate-pulse" />
                     Step 1 of 5
                 </div>
-                <h1 className="text-4xl lg:text-5xl font-bold text-white mb-4 leading-tight">Tell us about <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00FF9D] to-[#00A3FF]">yourself</span></h1>
+                <h1 className="text-4xl lg:text-5xl font-bold text-white mb-4 leading-tight">Tell us about <span className="text-[#00FF9D]">yourself</span></h1>
                 <p className="text-gray-400 text-sm leading-relaxed max-w-md mx-auto">Provide some details so we can personalise your bot-building experience securely.</p>
             </div>
 

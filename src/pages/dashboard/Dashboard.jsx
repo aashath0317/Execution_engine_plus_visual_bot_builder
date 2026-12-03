@@ -1518,7 +1518,7 @@ const Dashboard = () => {
                     const realBots = botsData.filter(b => b.bot_type !== 'SKIPPED' && b.bot_name !== 'Imported Strategy');
                     setActiveBots(realBots);
 
-                    // [FIX] Force connection state if valid bots exist in paper mode
+                    // Force connection state if valid bots exist in paper mode
                     if (isPaperTrading && realBots.length > 0) {
                         setHasExchange(true);
                     }
@@ -1815,7 +1815,6 @@ const Dashboard = () => {
 
                     {/* Top Exchanges List */}
                     <div className="bg-[#0A1014] rounded-3xl p-8 mb-8 relative overflow-hidden border border-white/5">
-                        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[250px] bg-[#00FF9D]/[0.02] rounded-full blur-[120px] pointer-events-none"></div>
                         <h3 className="text-xl font-medium text-white mb-6 relative z-10">Top exchanges for your country</h3>
 
                         <div className="hidden md:grid grid-cols-12 gap-4 text-xs text-gray-500 px-4 pb-2 relative z-10">
@@ -1862,11 +1861,10 @@ const Dashboard = () => {
 
                     {/* Bots Section (Still Visible below) */}
                     <section className={`bg-[#0A1014] rounded-3xl p-6 md:p-8 border border-white/5 relative transition-colors overflow-hidden`}>
-                        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#00FF9D]/5 rounded-full blur-[120px] pointer-events-none"></div>
                         <h2 className="text-lg font-bold text-white mb-6 relative z-10">Bots for you</h2>
                         <div className="grid md:grid-cols-3 gap-6 relative z-10">
                             {/* Grid Bot - Active */}
-                            <div className={`bg-[#131B1F] rounded-2xl p-6 border border-white/5 hover:border-[#00FF9D] hover:shadow-[0_0_20px_rgba(0,255,157,0.05)] transition-all cursor-pointer group`} onClick={() => setIsCreateModalOpen(true)}>
+                            <div className={`bg-[#131B1F] rounded-2xl p-6 border border-white/5 hover:border-[#00FF9D] transition-all cursor-pointer group`} onClick={() => setIsCreateModalOpen(true)}>
                                 <div className={`w-12 h-12 bg-[#1A2023] rounded-xl flex items-center justify-center mb-4 text-[#00FF9D] group-hover:scale-110 transition-transform`}>
                                     <Zap size={24} />
                                 </div>

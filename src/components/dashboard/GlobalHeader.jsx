@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Menu, Plus, X, Clock, Search, Bell, ChevronDown, User, LogOut, Settings, Wallet } from 'lucide-react';
+import { Menu, Plus, X, Clock, Search, Bell, User, LogOut, Settings, Wallet } from 'lucide-react';
 import { useTrading } from '../../context/TradingContext';
 import UserDropdown from './UserDropdown';
 import NotificationDropdown from './NotificationDropdown';
@@ -44,60 +44,19 @@ const GlobalHeader = ({
                         {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
                     </button>
                     <div className={`relative flex items-center shrink-0 transition-all duration-300 ease-in-out w-24 sm:w-auto ${isSidebarExpanded ? '' : 'md:justify-center md:w-full'}`}>
-                        {/* App Switcher Dropdown Toggle */}
+                        {/* Logo links back to the dashboard */}
                         <div
                             className="flex items-center gap-2 cursor-pointer relative"
-                            onClick={() => isSidebarExpanded ? setActiveDropdown(activeDropdown === 'appSwitcher' ? null : 'appSwitcher') : navigate('/dashboard')}
+                            onClick={() => navigate('/dashboard')}
                         >
                             <img
                                 src={isSidebarExpanded ? "/logo.png" : "/favicon.png"}
                                 alt="FydBlock"
                                 className={`transition-all duration-300 ${isSidebarExpanded ? 'h-10' : 'h-8 md:h-8'}`}
                             />
-                            {/* Only show Chevron on Desktop when sidebar is expanded */}
-                            {isSidebarExpanded && (
-                                <div className="flex items-center gap-2">
-                                    <ChevronDown size={16} className={`text-gray-400 transition-transform duration-200 ${activeDropdown === 'appSwitcher' ? 'rotate-180' : ''}`} />
-                                    {location.pathname.startsWith('/invite') && (
-                                        <div className="px-2.5 py-1 rounded-md bg-[#131517] border border-white/5 text-white text-[10px] font-bold uppercase tracking-wider shadow-sm">
-                                            PARTNER
-                                        </div>
-                                    )}
-                                </div>
-                            )}
-
-                            {/* App Switcher Dropdown Menu */}
-                            {activeDropdown === 'appSwitcher' && isSidebarExpanded && (
-                                <div className="absolute top-12 left-0 w-48 bg-[#131517] border border-white/10 rounded-xl shadow-xl overflow-hidden z-50 animate-fade-in-up">
-                                    <div className="p-2 space-y-1">
-                                        <button
-                                            onClick={(e) => {
-                                                e.stopPropagation();
-                                                setActiveDropdown(null);
-                                                navigate('/dashboard');
-                                            }}
-                                            className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm transition-colors ${!location.pathname.startsWith('/invite') ? 'bg-[#00FF9D]/10 text-[#00FF9D]' : 'text-gray-300 hover:bg-white/5 hover:text-white'}`}
-                                        >
-                                            <span className="font-medium">User Dashboard</span>
-                                            {!location.pathname.startsWith('/invite') && <div className="w-1.5 h-1.5 rounded-full bg-[#00FF9D]"></div>}
-                                        </button>
-                                        <button
-                                            onClick={(e) => {
-                                                e.stopPropagation();
-                                                setActiveDropdown(null);
-                                                navigate('/invite/dashboard');
-                                            }}
-                                            className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm transition-colors ${location.pathname.startsWith('/invite') ? 'bg-[#00FF9D]/10 text-[#00FF9D]' : 'text-gray-300 hover:bg-white/5 hover:text-white'}`}
-                                        >
-                                            <span className="font-medium">Partner Dashboard</span>
-                                            {location.pathname.startsWith('/invite') && <div className="w-1.5 h-1.5 rounded-full bg-[#00FF9D]"></div>}
-                                        </button>
-                                    </div>
-                                </div>
-                            )}
                         </div>
 
-                        {isPaperTrading && !location.pathname.startsWith('/invite') && (
+                        {isPaperTrading && (
                             <div className={`absolute left-full ml-4 px-1.5 py-0.5 rounded border border-[#00FF9D] bg-[#00FF9D]/10 text-[#00FF9D] text-[9px] font-bold uppercase tracking-wider whitespace-nowrap transition-opacity duration-300 ${isSidebarExpanded ? 'opacity-100' : 'md:opacity-0'}`}>
                                 PAPER
                             </div>
@@ -133,7 +92,7 @@ const GlobalHeader = ({
                         {/* New Bot Button removed per request */}
 
                         {/* Divider between New Bot and Profile */}
-                        {!location.pathname.startsWith('/invite') && (
+                        {true && (
                             <div className="h-full py-2">
                                 <div className="h-full w-px bg-white/20 mx-2 hidden md:block"></div>
                             </div>

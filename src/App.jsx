@@ -18,13 +18,13 @@ import SignUp from './pages/landing/SignUp';
 import ResetPass from './pages/landing/ResetPass';
 const ResetPassword = lazy(() => import('./pages/landing/ResetPassword'));
 const VerifyEmail = lazy(() => import('./pages/landing/VerifyEmail'));
-const VisualBuilder = lazy(() => import('./pages/landing/visual-builder/VisualBuilder')); // [Hidden Slug]
+const VisualBuilder = lazy(() => import('./pages/landing/visual-builder/VisualBuilder'));
 
-const BotHub = lazy(() => import('./pages/dashboard/BotHub')); // [NEW]
+const BotHub = lazy(() => import('./pages/dashboard/BotHub'));
 const BotBuilder = lazy(() => import('./pages/dashboard/BotBuilder'));
 const Portfolio = lazy(() => import('./pages/dashboard/Portfolio'));
-const DeployBot = lazy(() => import('./pages/dashboard/DeployBot')); // [NEW]
-const TemplateDeploy = lazy(() => import('./pages/dashboard/TemplateDeploy')); // [NEW]
+const DeployBot = lazy(() => import('./pages/dashboard/DeployBot'));
+const TemplateDeploy = lazy(() => import('./pages/dashboard/TemplateDeploy'));
 const Dashboard = lazy(() => import('./pages/dashboard/Dashboard'));
 
 const ConfigureBot = lazy(() => import('./pages/dashboard/ConfigureBot'));
@@ -32,22 +32,15 @@ const BotDetails = lazy(() => import('./pages/dashboard/BotDetails'));
 const LiveMarket = lazy(() => import('./pages/dashboard/LiveMarket'));
 
 const MyExchanges = lazy(() => import('./pages/dashboard/MyExchanges'));
-const PartnerDashboard = lazy(() => import('./pages/dashboard/partner/Dashboard'));
-const PartnerClients = lazy(() => import('./pages/dashboard/partner/Clients'));
-const PartnerWithdraw = lazy(() => import('./pages/dashboard/partner/Withdraw'));
-const Notifications = lazy(() => import('./pages/dashboard/Notifications')); // [NEW]
-const PartnerMarketing = lazy(() => import('./pages/dashboard/partner/Marketing'));
-const PartnerSupport = lazy(() => import('./pages/dashboard/partner/Support'));
-const PartnerProfile = lazy(() => import('./pages/dashboard/partner/Profile'));
-const PartnerComingSoon = lazy(() => import('./pages/dashboard/partner/ComingSoon'));
+const Notifications = lazy(() => import('./pages/dashboard/Notifications'));
 const Subscription = lazy(() => import('./pages/dashboard/Subscription'));
 const Settings = lazy(() => import('./pages/dashboard/Settings'));
 
-const BacktestExchange = lazy(() => import('./pages/dashboard/BacktestExchange')); // [NEW]
-const FastBacktest = lazy(() => import('./pages/dashboard/FastBacktest')); // [NEW]
-const EditBot = lazy(() => import('./pages/dashboard/EditBot')); // [NEW - Extracted]
-const Feedback = lazy(() => import('./pages/dashboard/Feedback')); // [NEW]
-const HelpCenter = lazy(() => import('./pages/dashboard/HelpCenter')); // [NEW]
+const BacktestExchange = lazy(() => import('./pages/dashboard/BacktestExchange'));
+const FastBacktest = lazy(() => import('./pages/dashboard/FastBacktest'));
+const EditBot = lazy(() => import('./pages/dashboard/EditBot'));
+const Feedback = lazy(() => import('./pages/dashboard/Feedback'));
+const HelpCenter = lazy(() => import('./pages/dashboard/HelpCenter'));
 import NotFound from './pages/landing/NotFound';
 
 import API_BASE_URL from './config';
@@ -206,7 +199,6 @@ const App = () => {
     '/live-market',
     '/configure-bot',
     '/my-exchanges',
-    '/invite',
     '/subscription',
     '/dashboard/portfolio',
     '/dashboard/deploy',
@@ -223,8 +215,6 @@ const App = () => {
 
   const showNavAndFooter = !hideNavAndFooterPaths.includes(location.pathname) &&
     !location.pathname.startsWith('/r/') &&
-    !location.pathname.startsWith('/partner/') &&
-    !location.pathname.startsWith('/invite/') &&
     !location.pathname.startsWith('/dashboard/bot/') &&
     !location.pathname.startsWith('/dashboard/edit/');
 
@@ -235,7 +225,6 @@ const App = () => {
     '/live-market',
     '/configure-bot',
     '/my-exchanges',
-    '/invite',
     '/subscription',
     '/settings',
     '/dashboard/deploy',
@@ -247,7 +236,6 @@ const App = () => {
     '/bot-hub'
   ].includes(location.pathname) ||
     location.pathname.startsWith('/dashboard/bot/') ||
-    location.pathname.startsWith('/invite/') ||
     location.pathname.startsWith('/dashboard/edit/');
 
   const mainClass = isFullPage ? "relative z-10 p-0" : "relative z-10";
@@ -290,8 +278,8 @@ const App = () => {
 
                     {/* Dashboard Routes */}
                     <Route path="/dashboard/portfolio" element={<PrivateRoute element={<Portfolio />} />} />
-                    <Route path="/dashboard/deploy" element={<PrivateRoute element={<DeployBot />} />} /> {/* [NEW] */}
-                    <Route path="/dashboard/deploy-template" element={<PrivateRoute element={<TemplateDeploy />} />} /> {/* [NEW] */}
+                    <Route path="/dashboard/deploy" element={<PrivateRoute element={<DeployBot />} />} /> {/* */}
+                    <Route path="/dashboard/deploy-template" element={<PrivateRoute element={<TemplateDeploy />} />} /> {/* */}
                     <Route path="/dashboard/live-market" element={<PrivateRoute element={<LiveMarket />} />} />
                     <Route path="/dashboard/settings" element={<PrivateRoute element={<Settings />} />} />
                     <Route path="/dashboard" element={<PrivateRoute element={<Dashboard />} />} />
@@ -300,30 +288,20 @@ const App = () => {
                     <Route path="/backtest-engine" element={<PrivateRoute element={<BacktestExchange />} />} />
                     <Route path="/fast-backtest" element={<PrivateRoute element={<FastBacktest />} />} />
 
-                    <Route path="/dashboard/edit/:id" element={<PrivateRoute element={<EditBot />} />} /> {/* [NEW] */}
+                    <Route path="/dashboard/edit/:id" element={<PrivateRoute element={<EditBot />} />} /> {/* */}
                     <Route path="/live-market" element={<PrivateRoute element={<LiveMarket />} />} />
                     <Route path="/my-exchanges" element={<PrivateRoute element={<MyExchanges />} />} />
 
-                    {/* New Routes */}
-                    <Route path="/invite" element={<Navigate to="/invite/dashboard" replace />} />
-                    <Route path="/invite/dashboard" element={<PrivateRoute element={<PartnerDashboard />} />} />
-                    <Route path="/invite/clients" element={<PrivateRoute element={<PartnerClients />} />} />
-                    <Route path="/invite/payouts" element={<PrivateRoute element={<PartnerWithdraw />} />} />
-                    <Route path="/invite/marketing" element={<PrivateRoute element={<PartnerMarketing />} />} />
-                    <Route path="/invite/support" element={<PrivateRoute element={<PartnerSupport />} />} />
-                    <Route path="/invite/profile" element={<PrivateRoute element={<PartnerProfile />} />} />
-                    <Route path="/invite/coming-soon" element={<PrivateRoute element={<PartnerComingSoon />} />} />
 
                     <Route path="/subscription" element={<PrivateRoute element={<Subscription />} />} />
                     <Route path="/settings" element={<PrivateRoute element={<Settings />} />} />
                     <Route path="/notifications" element={<PrivateRoute element={<Notifications />} />} />
-                    <Route path="/feedback" element={<PrivateRoute element={<Feedback />} />} /> {/* [NEW] */}
-                    <Route path="/help-center" element={<PrivateRoute element={<HelpCenter />} />} /> {/* [NEW] */}
+                    <Route path="/feedback" element={<PrivateRoute element={<Feedback />} />} /> {/* */}
+                    <Route path="/help-center" element={<PrivateRoute element={<HelpCenter />} />} /> {/* */}
 
 
 
                     {/* Referral Route */}
-                    <Route path="/partner/:slug" element={<SignUp />} />
                     <Route path="/r/:slug" element={<SignUp />} />
 
                     {/* Catch-all for 404/Coming Soon */}

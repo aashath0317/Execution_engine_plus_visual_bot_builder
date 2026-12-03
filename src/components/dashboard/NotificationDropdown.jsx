@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Bell, Check, Gift, PartyPopper, LogIn, Info } from 'lucide-react';
+import { Bell, Gift, LogIn, Info, CheckCircle2, AlertTriangle, XCircle, Lock, Wrench } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useNotification } from '../../context/NotificationContext';
 
@@ -30,13 +30,17 @@ const NotificationDropdown = ({ isOpen, onToggle, onClose }) => {
         }
     };
 
-    const getIcon = (type, customIcon) => {
-        if (customIcon) return <span className="text-lg">{customIcon}</span>;
+    const getIcon = (type) => {
         switch (type) {
-            case 'success': return <Gift size={18} />;
-            case 'referral': return <PartyPopper size={18} />;
-            case 'login': return <LogIn size={18} />;
-            default: return <Info size={18} />;
+            case 'success': return <CheckCircle2 size={16} />;
+            case 'warning':
+            case 'urgent': return <AlertTriangle size={16} />;
+            case 'error': return <XCircle size={16} />;
+            case 'security': return <Lock size={16} />;
+            case 'referral': return <Gift size={16} />;
+            case 'login': return <LogIn size={16} />;
+            case 'maintenance': return <Wrench size={16} />;
+            default: return <Info size={16} />;
         }
     };
 
@@ -89,10 +93,11 @@ const NotificationDropdown = ({ isOpen, onToggle, onClose }) => {
                                                 ${notif.type === 'success' ? 'text-[#00FF9D] bg-[#00FF9D]/10' : ''}
                                                 ${notif.type === 'referral' ? 'text-[#3B82F6] bg-[#3B82F6]/10' : ''}
                                                 ${notif.type === 'login' ? 'text-[#F59E0B] bg-[#F59E0B]/10' : ''}
-                                                ${!['success', 'referral', 'login'].includes(notif.type) ? 'text-gray-400 bg-white/5' : ''}
+                                                ${['warning', 'urgent'].includes(notif.type) ? 'text-[#F59E0B] bg-[#F59E0B]/10' : ''}
+                                                ${notif.type === 'error' ? 'text-[#EF4444] bg-[#EF4444]/10' : ''}
+                                                ${!['success', 'referral', 'login', 'warning', 'urgent', 'error'].includes(notif.type) ? 'text-gray-400 bg-white/5' : ''}
                                             `}>
-                                                {notif.icon && <span className="text-base">{notif.icon}</span>}
-                                                {!notif.icon && <Check size={16} />}
+                                                {getIcon(notif.type)}
                                             </div>
                                             <div className="flex-1 min-w-0">
                                                 <div className="flex justify-between items-start mb-0.5">

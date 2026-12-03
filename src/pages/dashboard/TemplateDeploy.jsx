@@ -83,31 +83,20 @@ const TemplateDeploy = () => {
     }
   };
 
-  const MOCK_REVIEWS = [
-    { userName: 'CryptoWhale', rating: 5, text: 'Consistently hits the targets. Excellent strategy for current market conditions.' },
-    { userName: 'AlgoPro', rating: 4, text: 'Great for compounding gains. Slightly higher drawdown than expected but manageable.' },
-    { userName: 'GridMaster', rating: 5, text: 'Best template I have found here. Set it and forget it!' }
-  ];
+  const reviews = bot.reviews || [];
+  const comments = bot.comments || [];
 
-  const MOCK_COMMENTS = [
-    { userName: 'AlphaTrader', time: '2 hours ago', text: 'Does anyone have the optimal settings for this when running on high volatility pairs?' },
-    { userName: 'CryptoWhale', time: '5 hours ago', text: 'I usually stick to the default settings, it handles volatility quite well inherently.' },
-    { userName: 'NewbieBotter', time: '1 day ago', text: 'Where can I find a tutorial on how this specific logic works?' }
-  ];
-
-  const rating = bot.rating || 4.5;
-  const usageCount = Number(bot.usageCount) || Math.floor(Math.random() * 500) + 100;
+  const rating = Number(bot.rating) || 0;
+  const usageCount = Number(bot.usageCount) || 0;
   
-  const stats = bot.stats || {
-    totalReturn: 12.5,
-    winRate: 68,
-    maxDrawdown: 4.2
-  };
+  // Shown as '—' until the template has a saved backtest
+  const stats = bot.stats || { totalReturn: '—', winRate: '—', maxDrawdown: '—' };
+  const pct = (v) => (typeof v === 'number' ? `${v}%` : v);
 
   const tabs = [
     { id: 'overview', label: 'Overview', icon: Info },
-    { id: 'reviews', label: `Reviews (${MOCK_REVIEWS.length})`, icon: Star },
-    { id: 'comments', label: `Comments (${MOCK_COMMENTS.length})`, icon: MessageSquare },
+    { id: 'reviews', label: `Reviews (${reviews.length})`, icon: Star },
+    { id: 'comments', label: `Comments (${comments.length})`, icon: MessageSquare },
   ];
 
   return (
@@ -143,10 +132,6 @@ const TemplateDeploy = () => {
               className="bg-[#0A0E11] border border-white/5 rounded-2xl p-6 relative overflow-hidden"
             >
               {/* Background Glow */}
-              <div 
-                className="absolute top-0 right-0 w-32 h-32 rounded-full blur-[80px] opacity-20 pointer-events-none"
-                style={{ background: style.color }}
-              />
 
               {/* Avatar */}
               <div 
@@ -171,7 +156,7 @@ const TemplateDeploy = () => {
                 
                 <div className="flex items-center justify-center gap-1.5 text-[#F59E0B] text-sm font-bold">
                   <Star size={14} className="fill-current" />
-                  {rating.toFixed(1)}
+                  {rating > 0 ? rating.toFixed(1) : 'No ratings'}
                 </div>
               </div>
 
@@ -259,7 +244,7 @@ const TemplateDeploy = () => {
                 <button
                   onClick={handleDeploy}
                   disabled={isDeploying}
-                  className="w-full py-3.5 rounded-xl bg-[#00FF9D] text-black font-extrabold text-sm hover:shadow-[0_0_30px_rgba(0,255,157,0.4)] transition-all hover:scale-[1.02] disabled:opacity-50 disabled:hover:scale-100 flex items-center justify-center gap-2 mt-2"
+                  className="w-full py-3.5 rounded-xl bg-[#00FF9D] text-black font-extrabold text-sm transition-all hover:scale-[1.02] disabled:opacity-50 disabled:hover:scale-100 flex items-center justify-center gap-2 mt-2"
                 >
                   {isDeploying ? (
                     <>
@@ -331,21 +316,21 @@ const TemplateDeploy = () => {
                         <ArrowUpRight size={14} className="text-[#00FF9D]" />
                         Total Return
                       </div>
-                      <div className="text-2xl font-bold text-[#00FF9D]">+{stats.totalReturn}%</div>
+                      <div className="text-2xl font-bold text-[#00FF9D]">{typeof stats.totalReturn === 'number' ? `+${stats.totalReturn}%` : stats.totalReturn}</div>
                     </div>
                     <div className="bg-black/30 rounded-xl p-4 border border-white/5">
                       <div className="flex items-center gap-2 text-gray-400 mb-2 text-xs font-bold uppercase tracking-wider">
                         <BarChart3 size={14} className="text-[#3B82F6]" />
                         Win Rate
                       </div>
-                      <div className="text-2xl font-bold text-white">{stats.winRate}%</div>
+                      <div className="text-2xl font-bold text-white">{pct(stats.winRate)}</div>
                     </div>
                     <div className="bg-black/30 rounded-xl p-4 border border-white/5">
                       <div className="flex items-center gap-2 text-gray-400 mb-2 text-xs font-bold uppercase tracking-wider">
                         <TrendingDown size={14} className="text-red-400" />
                         Max Drawdown
                       </div>
-                      <div className="text-2xl font-bold text-white">{stats.maxDrawdown}%</div>
+                      <div className="text-2xl font-bold text-white">{pct(stats.maxDrawdown)}</div>
                     </div>
                   </div>
 
@@ -386,7 +371,8 @@ const TemplateDeploy = () => {
                   </div>
                   
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {MOCK_REVIEWS.map((review, i) => (
+                    {reviews.length === 0 && <p className="text-sm text-gray-500">No reviews yet.</p>}
+                    {reviews.map((review, i) => (
                       <div key={i} className="bg-black/30 rounded-xl p-5 border border-white/5">
                         <div className="flex items-center justify-between mb-3">
                           <div className="flex items-center gap-2">
@@ -433,7 +419,8 @@ const TemplateDeploy = () => {
 
                   {/* Comments List */}
                   <div className="space-y-6">
-                    {MOCK_COMMENTS.map((comment, i) => (
+                    {comments.length === 0 && <p className="text-sm text-gray-500">No comments yet.</p>}
+                    {comments.map((comment, i) => (
                       <div key={i} className="flex gap-4">
                         <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-sm font-bold shrink-0 border border-white/5">
                           {comment.userName.charAt(0)}

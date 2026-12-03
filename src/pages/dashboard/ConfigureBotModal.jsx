@@ -238,7 +238,7 @@ const ConfigureBotModal = ({ isOpen, onClose, botType = 'SPOT GRID', onSuccess, 
         // --- VALIDATION: INFINITY GRID SAFETY LOCK ---
         // Block Arithmetic + Base + Trailing Up
         if (config.gridType === 'Arithmetic' && config.orderSizeType === 'base' && config.trailingUp) {
-            alert("❌ Configuration Error: You cannot combine 'Arithmetic' spacing with 'Fixed Coin (Base)' and 'Trailing Up'. This causes funding gaps. Please use 'Geometric' spacing or 'Fixed USDT (Quote)'.");
+            alert("Configuration error: You cannot combine 'Arithmetic' spacing with 'Fixed Coin (Base)' and 'Trailing Up'. This causes funding gaps. Please use 'Geometric' spacing or 'Fixed USDT (Quote)'.");
             return;
         }
         // ---------------------------------------------

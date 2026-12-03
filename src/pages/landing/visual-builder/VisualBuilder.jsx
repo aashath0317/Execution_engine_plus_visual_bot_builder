@@ -167,7 +167,6 @@ const VisualBuilder = () => {
       <div className="h-screen w-screen bg-[#0A0F12] text-white font-sans flex flex-col overflow-hidden selection:bg-[#00FF9D] selection:text-black relative z-0">
         
         {/* Background Depth Glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#00FF9D] opacity-[0.02] blur-[120px] rounded-full pointer-events-none -z-10" />
 
         {/* ─── Top Toolbar ─── */}
         <div className="h-16 flex items-center justify-between px-6 bg-[#0E1418]/90 backdrop-blur-xl border-b border-white/[0.06] shadow-sm shrink-0 z-50">
@@ -268,7 +267,7 @@ const VisualBuilder = () => {
       {/* ─── Publish Modal ─── */}
       {isPublishModalOpen && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-md z-[9999] flex items-center justify-center p-6">
-          <div className="bg-[#0A0E11] border border-[#00FF9D]/20 rounded-3xl w-full max-w-6xl max-h-[90vh] relative shadow-[0_0_60px_rgba(0,255,157,0.1)] overflow-hidden flex flex-col">
+          <div className="bg-[#0A0E11] border border-[#00FF9D]/20 rounded-3xl w-full max-w-6xl max-h-[90vh] relative overflow-hidden flex flex-col">
             
             {/* Header */}
             <div className="px-8 py-5 border-b border-white/5 flex items-center justify-between bg-white/[0.02] shrink-0">
@@ -424,7 +423,7 @@ const VisualBuilder = () => {
               <button
                 onClick={confirmPublish}
                 disabled={!publishForm.name}
-                className="px-8 py-3 rounded-xl bg-gradient-to-r from-[#00FF9D] to-[#00E5FF] text-black font-extrabold text-sm hover:shadow-[0_0_30px_rgba(0,255,157,0.3)] transition-all hover:scale-[1.02] disabled:opacity-50 disabled:hover:scale-100 flex items-center justify-center gap-2"
+                className="px-8 py-3 rounded-xl bg-gradient-to-r from-[#00FF9D] to-[#00E5FF] text-black font-extrabold text-sm transition-all hover:scale-[1.02] disabled:opacity-50 disabled:hover:scale-100 flex items-center justify-center gap-2"
               >
                 PUBLISH BOT
               </button>

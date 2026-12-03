@@ -33,8 +33,6 @@ export const NotificationProvider = ({ children }) => {
                     type: n.type,
                     timestamp: new Date(n.created_at).getTime(),
                     read: n.is_read || localRead.includes(n.id),
-                    // Simple icon mapping based on type
-                    icon: getIconForType(n.type)
                 }));
 
                 // Filter out deleted global notifications
@@ -44,18 +42,6 @@ export const NotificationProvider = ({ children }) => {
             }
         } catch (e) {
             console.error("Failed to fetch notifications:", e);
-        }
-    };
-
-    const getIconForType = (type) => {
-        switch (type) {
-            case 'success': return '✅';
-            case 'warning': return '⚠️';
-            case 'error': return '❌';
-            case 'referral': return '🎉';
-            case 'security': return '🔒';
-            case 'feature': return '🚀';
-            default: return '🔔';
         }
     };
 

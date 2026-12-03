@@ -29,7 +29,6 @@ const FastBacktest = () => {
     const [btStartTime, setBtStartTime] = useState(null);
     const [btEndTime, setBtEndTime] = useState(null);
 
-    // ADD THESE THREE LINES:
     const [isPairOpen, setIsPairOpen] = useState(false);
     const [pairSearch, setPairSearch] = useState('');
     const filteredPairs = ALL_PAIRS.filter(p => p.toLowerCase().includes(pairSearch.toLowerCase()));
@@ -271,7 +270,6 @@ const FastBacktest = () => {
                                 {/* Top Hero Stats */}
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     <div className="bg-[#131517] border border-[#00FF9D]/20 rounded-3xl p-6 relative overflow-hidden group">
-                                        <div className="absolute top-0 right-0 w-32 h-32 bg-[#00FF9D]/10 rounded-full blur-[60px] pointer-events-none" />
                                         <h3 className="text-gray-400 text-xs font-bold uppercase tracking-widest mb-2 relative z-10">Total Profit</h3>
                                         <div className="relative z-10 flex items-center gap-4">
                                             <h2 className={`text-4xl font-bold font-mono ${report.total_profit >= 0 ? 'text-[#00FF9D]' : 'text-red-500'}`}>

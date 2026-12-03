@@ -41,7 +41,6 @@ export const BalanceCardSkeleton = () => (
             </div>
         </div>
 
-        <div className="absolute top-0 right-0 w-32 h-32 bg-[#00FF9D]/5 rounded-full blur-[40px] pointer-events-none -translate-y-1/2 translate-x-1/2" />
     </div>
 );
 

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { Menu, Plus, X, Clock, ChevronDown } from 'lucide-react';
+import { Menu, Plus, X, Clock } from 'lucide-react';
 import { useTrading } from '../../context/TradingContext';
 import UserDropdown from './UserDropdown';
 import NotificationDropdown from './NotificationDropdown';
@@ -19,8 +19,6 @@ const MobileGlobalHeader = ({
     const location = useLocation();
     const [activeDropdown, setActiveDropdown] = useState(null);
     const [currentDateTime, setCurrentDateTime] = useState(new Date());
-
-    const isPartnerMode = location.pathname.startsWith('/invite');
 
     useEffect(() => {
         const timer = setInterval(() => setCurrentDateTime(new Date()), 1000);
@@ -69,46 +67,17 @@ const MobileGlobalHeader = ({
             <div className="md:hidden absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center justify-center z-10 w-48">
                 <div
                     className="flex items-center gap-1 cursor-pointer bg-black/50 px-2 py-1 rounded-lg"
-                    onClick={() => setActiveDropdown(activeDropdown === 'appSwitcherCenter' ? null : 'appSwitcherCenter')}
+                    onClick={() => navigate('/dashboard')}
                 >
                     <img
                         src="/logo.png"
                         alt="FydBlock"
                         className="h-[1.65rem] object-contain"
                     />
-                    <ChevronDown size={14} className={`text-gray-400 mt-1 transition-transform duration-200 ${activeDropdown === 'appSwitcherCenter' ? 'rotate-180' : ''}`} />
                     
                     {/* Paper text only shown if no space issues, otherwise can be skipped here since sidebar has it */}
                 </div>
 
-                {activeDropdown === 'appSwitcherCenter' && (
-                    <div className="absolute top-10 left-1/2 -translate-x-1/2 w-56 bg-[#131517] border border-white/10 rounded-xl shadow-xl overflow-hidden z-50 animate-in fade-in slide-in-from-top-2">
-                        <div className="p-2 space-y-1">
-                            <button
-                                onClick={(e) => {
-                                    e.stopPropagation();
-                                    setActiveDropdown(null);
-                                    navigate('/dashboard');
-                                }}
-                                className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm transition-colors ${!isPartnerMode ? 'bg-[#00FF9D]/10 text-[#00FF9D]' : 'text-gray-300 hover:bg-white/5 hover:text-white'}`}
-                            >
-                                <span className="font-medium">User Dashboard</span>
-                                {!isPartnerMode && <div className="w-1.5 h-1.5 rounded-full bg-[#00FF9D]"></div>}
-                            </button>
-                            <button
-                                onClick={(e) => {
-                                    e.stopPropagation();
-                                    setActiveDropdown(null);
-                                    navigate('/invite/dashboard');
-                                }}
-                                className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm transition-colors ${isPartnerMode ? 'bg-[#00FF9D]/10 text-[#00FF9D]' : 'text-gray-300 hover:bg-white/5 hover:text-white'}`}
-                            >
-                                <span className="font-medium">Partner Dashboard</span>
-                                {isPartnerMode && <div className="w-1.5 h-1.5 rounded-full bg-[#00FF9D]"></div>}
-                            </button>
-                        </div>
-                    </div>
-                )}
             </div>
 
             {/* --- 3. FAR RIGHT: Controls, Notifications & Desktop Profile --- */}

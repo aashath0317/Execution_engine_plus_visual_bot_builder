@@ -43,8 +43,6 @@ const Footer = () => {
                         <h4 className="text-white font-bold mb-6">Company</h4>
                         <ul className="space-y-3">
                             <FooterLink to="/company">About us</FooterLink>
-                            <FooterLink to="/partner">Affiliate program</FooterLink>
-                            <FooterLink to="/blog">Blog</FooterLink>
                             <FooterLink to="/faq">FAQ</FooterLink>
                             <FooterLink to="/contact">Contact info</FooterLink>
                         </ul>
@@ -98,7 +96,7 @@ const Footer = () => {
                 {/* Disclaimer */}
                 <div className="mb-12 text-[10px] leading-relaxed text-gray-500 text-justify">
                     <p>
-                        Disclaimer: FydBlock is a SaaS platform that provides cryptocurrency and AI-powered trading tools and is not a regulated financial institution or investment advisor. Cryptocurrency trading involves significant risk, and past performance is not indicative of future results. Any profits, screenshots, or performance data displayed on the FydBlock platform or its marketing materials are for illustrative purposes only and may be hypothetical or exaggerated. By connecting your exchange account and using FydBlock’s software, you acknowledge that all trading decisions and risks are your own, and FydBlock is not responsible for any losses, API issues, exchange errors, or damages of any kind arising from the use of our services. Content or strategies shared by community members do not constitute financial advice from FydBlock. By using our platform, you accept these risks and agree to hold FydBlock harmless from any liabilities. Please review our Terms of Service and Risk Disclosure, and consult a qualified financial or legal professional for personalized advice.
+                        Disclaimer: FydBlock is a SaaS platform that provides automated cryptocurrency trading tools and is not a regulated financial institution or investment advisor. Cryptocurrency trading involves significant risk, and past performance is not indicative of future results. Any profits, screenshots, or performance data displayed on the FydBlock platform or its marketing materials are for illustrative purposes only and may be hypothetical or exaggerated. By connecting your exchange account and using FydBlock’s software, you acknowledge that all trading decisions and risks are your own, and FydBlock is not responsible for any losses, API issues, exchange errors, or damages of any kind arising from the use of our services. Content or strategies shared by community members do not constitute financial advice from FydBlock. By using our platform, you accept these risks and agree to hold FydBlock harmless from any liabilities. Please review our Terms of Service and Risk Disclosure, and consult a qualified financial or legal professional for personalized advice.
                     </p>
                 </div>
 

@@ -34,7 +34,7 @@ const LoadingScreen = () => {
                             </g>
                         </svg>
                     </div>
-                    <h1 className="text-white text-3xl font-black tracking-[0.2em] uppercase drop-shadow-[0_0_20px_rgba(0,255,157,0.2)]">
+                    <h1 className="text-white text-3xl font-black tracking-[0.2em] uppercase drop-">
                         FYDBLOCK
                     </h1>
                     <div className="mt-4 flex gap-1">

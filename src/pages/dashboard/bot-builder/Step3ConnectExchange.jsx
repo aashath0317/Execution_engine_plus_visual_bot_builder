@@ -16,7 +16,7 @@ export const Step3ConnectExchange = ({ wizardData, setWizardData, connectMethod,
                     <div className="p-6 border-b border-white/5 flex items-center justify-between bg-[#0A1014] z-20 shrink-0">
                         <div>
                             <h2 className="text-xl text-white">Connect your Exchange</h2>
-                            <p className="text-sm text-gray-500">Connect to AI platforms</p>
+                            <p className="text-sm text-gray-500">Choose a supported exchange to link with your API key</p>
                         </div>
                         <button onClick={onClose} className="p-2 hover:bg-white/5 rounded-full text-gray-400 hover:text-white transition-colors"><X size={20} /></button>
                     </div>
@@ -79,7 +79,7 @@ export const Step3ConnectExchange = ({ wizardData, setWizardData, connectMethod,
                     <span className="w-1.5 h-1.5 rounded-full bg-[#00FF9D] animate-pulse" />
                     Step 3 of 5
                 </div>
-                <h1 className="text-4xl md:text-5xl text-white mb-4">Connect your <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00FF9D] to-[#00A3FF]">exchange</span></h1>
+                <h1 className="text-4xl md:text-5xl text-white mb-4">Connect your <span className="text-[#00FF9D]">exchange</span></h1>
                 <p className="text-gray-400 text-base max-w-xl mx-auto leading-relaxed">Securely link your exchange account via API keys. Your funds remain in your custody — we only request trading permissions.</p>
             </div>
 

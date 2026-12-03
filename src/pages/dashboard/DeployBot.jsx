@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { X, ChevronDown, Info, Search, Loader2, Check, LayoutGrid, AlertTriangle, Settings, ChevronRight, Sparkles, ArrowLeft, PieChart, Edit, Zap, TrendingUp, CheckCircle2, XCircle, Activity } from 'lucide-react';
+import { X, ChevronDown, Info, Search, Loader2, Check, LayoutGrid, AlertTriangle, Settings, ChevronRight, ArrowLeft, PieChart, Edit, Zap, TrendingUp, CheckCircle2, XCircle, Activity } from 'lucide-react';
 import API_BASE_URL from '../../config';
 import { useTrading } from '../../context/TradingContext';
 import { useToast } from '../../context/ToastContext';
@@ -347,7 +347,7 @@ const DeployBot = () => {
         // --- VALIDATION: INFINITY GRID SAFETY LOCK ---
         // Block Arithmetic + Base + Trailing Up
         if (config.gridType === 'Arithmetic' && config.orderSizeType === 'base' && config.trailingUp) {
-            addToast("❌ Config Error: Arithmetic + Base + Trailing Up is forbidden.", "error");
+            addToast("Arithmetic spacing with a fixed coin amount and Trailing Up can't be used together.", "error");
             return;
         }
         // ---------------------------------------------
@@ -1284,10 +1284,9 @@ const DeployBot = () => {
                         <div className="mt-auto">
                             {/* ESTIMATED RETURNS */}
                             <div className="bg-[#0A1014] rounded-2xl p-5 mb-4 relative overflow-hidden group">
-                                <div className="absolute top-0 right-0 w-20 h-20 bg-[#00FF9D]/10 rounded-full blur-2xl -mr-10 -mt-10 pointer-events-none"></div>
 
                                 <div className="flex items-center gap-2 mb-4">
-                                    <Sparkles size={16} className="text-[#00FF9D] animate-pulse" />
+                                    <TrendingUp size={16} className="text-[#00FF9D]" />
                                     <span className="text-sm font-bold text-white">Estimated Returns</span>
                                 </div>
 

@@ -387,7 +387,7 @@ const ConnectExchangeModal = ({ isOpen, onClose, onSuccess, defaultIsTestnet = f
                                 <button
                                     onClick={handleConnect}
                                     disabled={loading}
-                                    className="w-full bg-[#00FF9D] hover:bg-[#00E68E] text-black font-bold h-12 rounded-xl transition-all shadow-[0_0_20px_rgba(0,255,157,0.2)] disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center"
+                                    className="w-full bg-[#00FF9D] hover:bg-[#00E68E] text-black font-bold h-12 rounded-xl transition-all disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center"
                                 >
                                     {loading ? <Loader2 className="animate-spin" size={20} /> : 'Connect'}
                                 </button>

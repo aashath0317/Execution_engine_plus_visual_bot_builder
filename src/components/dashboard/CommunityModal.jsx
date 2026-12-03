@@ -53,7 +53,7 @@ const CommunityModal = ({ isOpen, onClose }) => {
                 {/* Join Button */}
                 <button
                     onClick={() => window.open('https://t.me/Fydblock', '_blank')}
-                    className="w-full bg-[#00FF9D] hover:bg-[#00cc7d] text-black font-bold py-3.5 rounded-xl transition-all shadow-[0_0_20px_rgba(0,255,157,0.3)] hover:shadow-[0_0_30px_rgba(0,255,157,0.5)] flex items-center justify-center gap-2"
+                    className="w-full bg-[#00FF9D] hover:bg-[#00cc7d] text-black font-bold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2"
                 >
                     <Send size={18} />
                     Join Telegram

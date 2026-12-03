@@ -114,11 +114,6 @@ const Navbar = () => {
             Pricing
           </Link>
 
-          {/* Partner */}
-          <Link to="/partner" className={`hover:text-[#00FF9D] transition-colors ${isActive('/partner')}`}>
-            Partner
-          </Link>
-
           {/* TRADING BOTS DROPDOWN - Temporarily hidden
           <div
             className="relative group h-full flex items-center"
@@ -230,7 +225,7 @@ const Navbar = () => {
               <Link to="/signin" className="text-white hover:text-[#00FF9D] font-medium transition-colors">
                 Log In
               </Link>
-              <Link to="/signup" className="bg-[#00FF9D] text-black px-6 py-2 rounded-full font-bold hover:bg-[#00cc7d] transition-all hover:scale-105 shadow-[0_0_15px_rgba(0,255,157,0.3)]">
+              <Link to="/signup" className="bg-[#00FF9D] text-black px-6 py-2 rounded-full font-bold hover:bg-[#00cc7d] transition-all hover:scale-105">
                 Sign Up
               </Link>
             </>
@@ -250,7 +245,6 @@ const Navbar = () => {
           <Link to="/" onClick={() => setMobileMenuOpen(false)} className={`text-lg text-left hover:text-[#00FF9D] ${isActive('/')}`}>Home</Link>
           <Link to="/company" onClick={() => setMobileMenuOpen(false)} className={`text-lg text-left hover:text-[#00FF9D] ${isActive('/company')}`}>Company</Link>
           <Link to="/pricing" onClick={() => setMobileMenuOpen(false)} className={`text-lg text-left hover:text-[#00FF9D] ${isActive('/pricing')}`}>Pricing</Link>
-          <Link to="/partner" onClick={() => setMobileMenuOpen(false)} className={`text-lg text-left hover:text-[#00FF9D] ${isActive('/partner')}`}>Partner</Link>
 
           {/* Temporarily hidden Trading Bots Mobile Menu
           <div className="py-2">

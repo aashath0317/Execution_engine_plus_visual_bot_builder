@@ -160,7 +160,7 @@ const ConfigureBot = () => {
                     <button
                         onClick={handleCreate}
                         disabled={creating}
-                        className="bg-[#00FF9D] hover:bg-[#00cc7d] text-black font-bold py-2.5 px-6 rounded-xl shadow-[0_0_20px_rgba(0,255,157,0.3)] disabled:opacity-50"
+                        className="bg-[#00FF9D] hover:bg-[#00cc7d] text-black font-bold py-2.5 px-6 rounded-xl disabled:opacity-50"
                     >
                         {creating ? <Loader2 className="animate-spin" size={20} /> : "+ Create"}
                     </button>
@@ -326,7 +326,7 @@ const ConfigureBot = () => {
                             <button
                                 onClick={handleCreate}
                                 disabled={creating}
-                                className={`w-full bg-[#00FF9D] text-black font-bold text-lg py-4 rounded-xl shadow-[0_0_20px_rgba(0,255,157,0.4)] hover:bg-[#00cc7d] hover:scale-[1.01] transition-all mt-4 flex items-center justify-center gap-2 ${creating ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                className={`w-full bg-[#00FF9D] text-black font-bold text-lg py-4 rounded-xl hover:bg-[#00cc7d] hover:scale-[1.01] transition-all mt-4 flex items-center justify-center gap-2 ${creating ? 'opacity-70 cursor-not-allowed' : ''}`}
                             >
                                 {creating ? (
                                     <>

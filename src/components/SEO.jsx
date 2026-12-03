@@ -3,8 +3,8 @@ import { Helmet } from 'react-helmet-async';
 
 const SEO = ({ title, description, keywords, image, url, type = 'website' }) => {
     const siteName = 'FydBlock';
-    const fullTitle = title ? `${title} | ${siteName}` : `${siteName} - AI Powered Crypto Trading Automation`;
-    const defaultDescription = 'FydBlock - Next-generation AI-powered crypto trading platform. Automate your trades, manage portfolios, and maximize returns with advanced algorithmic bots.';
+    const fullTitle = title ? `${title} | ${siteName}` : `${siteName} - Automated Crypto Trading Bots`;
+    const defaultDescription = 'FydBlock lets you run grid and DCA trading bots on your own exchange account, backtest strategies on historical data, and track your portfolio in one dashboard.';
     const metaDescription = description || defaultDescription;
     const siteUrl = 'https://fydblock.com';
     const canonicalUrl = url ? `${siteUrl}${url}` : siteUrl;

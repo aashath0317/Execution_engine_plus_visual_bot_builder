@@ -3,7 +3,7 @@ import React, { useState, useEffect, useRef } from 'react'; // <-- Added useRef
 import { useNavigate, useLocation } from 'react-router-dom';
 import {
     LayoutGrid, PieChart, PenTool, Bot, Briefcase, MessageSquare,
-    TerminalSquare, Users, UserPlus, GraduationCap, CreditCard,
+    TerminalSquare, UserPlus, GraduationCap,
     Grid, TrendingUp, Activity, Zap, ChevronDown, HandHeart, X, LogOut, Store
 } from 'lucide-react';
 import API_BASE_URL from '../../config';
@@ -22,7 +22,6 @@ const Dash_nav = ({ isOpen, onClose, isExpanded, onToggle }) => {
     const [isCommunityModalOpen, setIsCommunityModalOpen] = useState(false);
     const [isUserDropdownOpen, setIsUserDropdownOpen] = useState(false);
     const [userEmail, setUserEmail] = useState('');
-    const [isAppSwitcherOpen, setIsAppSwitcherOpen] = useState(false);
     const [openSubMenus, setOpenSubMenus] = useState({});
 
     // --- ADDED: Ref and state for scroll position ---
@@ -155,14 +154,6 @@ const Dash_nav = ({ isOpen, onClose, isExpanded, onToggle }) => {
         { name: "Backtest Engine", icon: Zap, path: "/backtest-engine" },
     ];
 
-    // --- PARTNER SIDEBAR ITEMS ---
-    const partnerItems = [
-        { name: "Dashboard", icon: LayoutGrid, path: "/invite/dashboard" },
-        { name: "Clients", icon: Users, path: "/invite/clients" },
-        { name: "Payouts", icon: CreditCard, path: "/invite/payouts" },
-        { name: "Marketing assets", icon: Briefcase, path: "/invite/marketing" }
-    ];
-    const isPartnerMode = location.pathname.startsWith('/invite');
     const NavItem = ({ item, isSubItem = false }) => {
         if (item.isAction) {
             const baseClasses = `w-full flex items-center gap-3 px-4 py-1.5 rounded-xl text-sm font-medium transition-all duration-300 mb-0 text-gray-400 hover:text-white hover:bg-[#00FF9D]/5 outline-none ${isExpanded ? 'md:justify-start md:pl-3' : 'md:justify-center md:px-0'}`;
@@ -177,7 +168,7 @@ const Dash_nav = ({ isOpen, onClose, isExpanded, onToggle }) => {
         }
 
         if (item.subItems) {
-            const isAnySubActive = location.pathname.startsWith('/invite/');
+            const isAnySubActive = item.subItems.some(sub => location.pathname === sub.path);
 
             const isMenuOpen = openSubMenus[item.name] || false;
 
@@ -289,49 +280,14 @@ const Dash_nav = ({ isOpen, onClose, isExpanded, onToggle }) => {
             <aside className={`group/sidebar w-64 md:w-20 ${isExpanded ? 'md:w-64' : ''} md:bg-[#000000] bg-[#000000] flex flex-col overflow-hidden h-[100dvh] md:h-[calc(100vh-64px)] fixed md:top-[64px] top-0 left-0 z-40 transition-all duration-300 ease-in-out md:translate-x-0 ${isOpen ? 'translate-x-0' : '-translate-x-full'} border-r border-white/20 hover:shadow-2xl`}>
 
                 <div className="md:hidden px-6 py-6 flex-shrink-0 flex items-center justify-between relative z-50">
-                    <div className="flex items-center gap-2 cursor-pointer relative" onClick={() => setIsAppSwitcherOpen(!isAppSwitcherOpen)}>
+                    <div className="flex items-center gap-2 cursor-pointer relative" onClick={() => { navigate('/dashboard'); onClose && onClose(); }}>
                         <img src="/logo.png" alt="FydBlock" className="h-8 object-contain" />
-                        <ChevronDown size={16} className={`text-gray-400 transition-transform duration-200 ${isAppSwitcherOpen ? 'rotate-180' : ''}`} />
-                        {isPartnerMode ? (
-                            <div className="px-2.5 py-1 rounded-md bg-[#131517] border border-white/5 text-white text-[10px] font-bold uppercase tracking-wider shadow-sm ml-1">
-                                PARTNER
-                            </div>
-                        ) : isPaperTrading && (
+                        {isPaperTrading && (
                             <div className="px-1.5 py-0.5 rounded border border-[#00FF9D] bg-[#00FF9D]/10 text-[#00FF9D] text-[8px] font-bold uppercase tracking-wider">
                                 PAPER
                             </div>
                         )}
 
-                        {isAppSwitcherOpen && (
-                            <div className="absolute top-12 left-0 w-56 bg-[#131517] border border-white/10 rounded-xl shadow-xl overflow-hidden z-50 animate-in fade-in slide-in-from-top-2">
-                                <div className="p-2 space-y-1">
-                                    <button
-                                        onClick={(e) => {
-                                            e.stopPropagation();
-                                            setIsAppSwitcherOpen(false);
-                                            navigate('/dashboard');
-                                            onClose && onClose();
-                                        }}
-                                        className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm transition-colors ${!isPartnerMode ? 'bg-[#00FF9D]/10 text-[#00FF9D]' : 'text-gray-300 hover:bg-white/5 hover:text-white'}`}
-                                    >
-                                        <span className="font-medium">User Dashboard</span>
-                                        {!isPartnerMode && <div className="w-1.5 h-1.5 rounded-full bg-[#00FF9D]"></div>}
-                                    </button>
-                                    <button
-                                        onClick={(e) => {
-                                            e.stopPropagation();
-                                            setIsAppSwitcherOpen(false);
-                                            navigate('/invite/dashboard');
-                                            onClose && onClose();
-                                        }}
-                                        className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm transition-colors ${isPartnerMode ? 'bg-[#00FF9D]/10 text-[#00FF9D]' : 'text-gray-300 hover:bg-white/5 hover:text-white'}`}
-                                    >
-                                        <span className="font-medium">Partner Dashboard</span>
-                                        {isPartnerMode && <div className="w-1.5 h-1.5 rounded-full bg-[#00FF9D]"></div>}
-                                    </button>
-                                </div>
-                            </div>
-                        )}
                     </div>
                     <button onClick={onClose} className="text-gray-400 hover:text-white">
                         <X size={24} />
@@ -357,7 +313,7 @@ const Dash_nav = ({ isOpen, onClose, isExpanded, onToggle }) => {
                         </div>
                     </div>
 
-                    {/* Toggle button common to both modes so partner mode can also be collapsed freely */}
+                    {/* Sidebar collapse toggle */}
                     <div className={`hidden md:flex px-4 md:pl-3 mb-2 transition-all duration-300 items-center ${isExpanded ? 'justify-end' : 'justify-center'}`}>
                         <button
                             onClick={onToggle}
@@ -367,16 +323,7 @@ const Dash_nav = ({ isOpen, onClose, isExpanded, onToggle }) => {
                         </button>
                     </div>
 
-                    {isPartnerMode ? (
-                        /* --- PARTNER NAVIGATION --- */
-                        <>
-                            <div className="flex flex-col gap-0.5 mb-3 mt-1">
-                                {renderNavItems(partnerItems)}
-                            </div>
-                        </>
-                    ) : (
-                        /* --- NORMAL NAVIGATION --- */
-                        <>
+                    <>
                             <div className="flex flex-col gap-0.5 mb-3 mt-1">
                                 {renderNavItems(topLevelItems)}
                             </div>
@@ -402,7 +349,6 @@ const Dash_nav = ({ isOpen, onClose, isExpanded, onToggle }) => {
                                 {renderNavItems(otherItems)}
                             </div>
                         </>
-                    )}
 
                     <div className="flex-1 min-h-[10px]"></div>
 

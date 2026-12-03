@@ -142,7 +142,7 @@ const SignUp = () => {
                     if (userRes.ok) {
                         const userData = await userRes.json();
                         setTimeout(() => {
-                            // ✅ CHANGE: Check only profileComplete
+                            // Only profileComplete decides where a new user lands
                             if (!userData.profileComplete) {
                                 navigate('/bot-builder');
                             } else {

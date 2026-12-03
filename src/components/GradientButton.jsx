@@ -19,7 +19,7 @@ const GradientButton = ({
     return (
         <button
             type={type}
-            className={`group relative p-[1px] rounded-xl transition-all hover:scale-105 active:scale-95 shadow-[0_0_30px_rgba(0,255,157,0.2)] overflow-hidden ${fullWidth ? 'w-full' : ''} ${className}`}
+            className={`group relative p-[1px] rounded-xl transition-all hover:scale-105 active:scale-95 overflow-hidden ${fullWidth ? 'w-full' : ''} ${className}`}
             onClick={onClick}
         >
             <span className="absolute inset-0 bg-gradient-to-r from-[#00FF9D] to-[#00A3FF]"></span>

@@ -20,25 +20,14 @@ import ExchangeFilter from '../../components/ExchangeFilter';
 // --- CONSTANTS & HELPERS ---
 const COLORS = ['#6366f1', '#a855f7', '#ec4899', '#14b8a6', '#f59e0b', '#ffffff'];
 
-// Generate consistent fake history data if API is missing it
-const generateFakeHistory = (points = 30, trend = 'up') => {
-    let data = [];
-    let val = 10000;
-    for (let i = 0; i < points; i++) {
-        const change = (Math.random() - (trend === 'up' ? 0.4 : 0.6)) * 500;
-        val += change;
-        const d = new Date();
-        d.setDate(d.getDate() - (points - i)); // Fake dates going backwards
-        data.push({ timestamp: d.getTime(), name: d.toISOString(), value: Math.max(0, val) });
-    }
-    return data;
-};
+// Flat placeholder line for assets the API has no price history for
+const flatHistory = (points = 24) => Array.from({ length: points }, (_, i) => ({ timestamp: i, value: 1 }));
 
 
 
 const EmptyState = ({ navigate }) => (
     <div className="flex flex-col items-center justify-center py-20 text-center">
-        <div className="w-24 h-24 bg-[#152321] rounded-full flex items-center justify-center mb-6 shadow-[0_0_30px_rgba(0,255,157,0.1)]">
+        <div className="w-24 h-24 bg-[#152321] rounded-full flex items-center justify-center mb-6">
             <Wallet size={48} className="text-[#00FF9D]" />
         </div>
         <h2 className="text-3xl font-bold text-white mb-4">No Portfolio Data</h2>
@@ -47,7 +36,7 @@ const EmptyState = ({ navigate }) => (
         </p>
         <button
             onClick={() => navigate('/my-exchanges')}
-            className="px-8 py-3 bg-[#00FF9D] text-black font-bold rounded-full hover:bg-[#00CC7D] transition-all shadow-lg hover:shadow-[0_0_20px_rgba(0,255,157,0.4)]"
+            className="px-8 py-3 bg-[#00FF9D] text-black font-bold rounded-full hover:bg-[#00CC7D] transition-all shadow-lg"
         >
             Connect Exchange
         </button>
@@ -167,16 +156,15 @@ const BalanceCard = ({ totalValue, changePercent, assets = [] }) => {
             </div>
 
             {/* Background Glow */}
-            <div className="absolute top-0 right-0 w-32 h-32 bg-[#00FF9D]/5 rounded-full blur-[40px] pointer-events-none -translate-y-1/2 translate-x-1/2" />
         </Card>
     );
 };
 
 const AssetCard = ({ asset }) => {
-    // Generate fake sparkline if no history (24h style)
+    // Draw a flat line when the API has no history for this asset
     const history = useMemo(() => {
         if (!asset.history || asset.history.length === 0) {
-            return generateFakeHistory(24, (asset.change || 0) >= 0 ? 'up' : 'down');
+            return flatHistory();
         }
         return asset.history;
     }, [asset]);
@@ -624,7 +612,7 @@ const AssetsTable = ({ assets }) => {
                             </tr>
                         ) : displayAssets.map((asset, i) => {
                             const isPositive = (asset.change || 0) >= 0;
-                            const fakeHistory = generateFakeHistory(24, isPositive ? 'up' : 'down');
+                            const sparkHistory = asset.history?.length ? asset.history : flatHistory();
                             // Data Mapping
                             const tokenAmount = asset.balance || 0;
                             const totalValue = asset.value || 0;
@@ -672,7 +660,7 @@ const AssetsTable = ({ assets }) => {
                                     <td className="px-4 py-3 md:px-6 md:py-4 h-16 w-32 hidden md:table-cell">
                                         <div className="w-24 h-8 ml-auto">
                                             <ResponsiveContainer width="100%" height="100%">
-                                                <AreaChart data={asset.history || fakeHistory}>
+                                                <AreaChart data={sparkHistory}>
                                                     <Area
                                                         type="monotone"
                                                         dataKey="value"

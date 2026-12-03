@@ -167,7 +167,6 @@ const Feedback = () => {
 
                     {/* Intro Section */}
                     <div className="bg-[#0e4d2d] rounded-2xl p-6 border border-white/5 relative overflow-hidden">
-                        <div className="absolute top-0 right-0 w-64 h-64 bg-[#00FF9D]/10 rounded-full blur-3xl -translate-y-12 translate-x-12"></div>
                         <h2 className="text-2xl font-bold text-white mb-2 relative z-10">Help us improve FydBlock</h2>
                         <p className="text-gray-300 text-sm max-w-lg relative z-10">
                             Your feedback directly shapes the future of our platform. Let us know about bugs you find, features you'd love to see, or how we can make your experience better.
@@ -271,7 +270,7 @@ const Feedback = () => {
                             <button
                                 type="submit"
                                 disabled={isSubmitting}
-                                className="flex items-center gap-2 bg-[#00FF9D] hover:bg-[#00cc7d] text-black font-bold py-3 px-8 rounded-xl transition-all shadow-[0_0_15px_rgba(0,255,157,0.2)] disabled:opacity-50 disabled:cursor-not-allowed"
+                                className="flex items-center gap-2 bg-[#00FF9D] hover:bg-[#00cc7d] text-black font-bold py-3 px-8 rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                             >
                                 {isSubmitting ? (
                                     <>Processing...</>

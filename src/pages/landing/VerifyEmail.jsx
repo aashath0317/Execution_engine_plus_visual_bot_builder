@@ -138,8 +138,6 @@ const VerifyEmail = () => {
         <div className="min-h-screen bg-[#050B0D] text-white flex items-center justify-center font-sans relative overflow-hidden">
             {/* --- Global Ambient Background Effects --- */}
             <div className="fixed inset-0 pointer-events-none z-0">
-                <div className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vh] bg-[#00FF9D]/10 rounded-full blur-[150px]" />
-                <div className="absolute top-[10%] right-[-10%] w-[40vw] h-[60vh] bg-[#00A3FF]/5 rounded-full blur-[150px]" />
             </div>
 
             <div className="bg-white/5 border border-white/10 p-8 rounded-2xl max-w-sm w-full text-center relative z-10 backdrop-blur-md shadow-2xl">
